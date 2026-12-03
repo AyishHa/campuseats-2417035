@@ -6,7 +6,7 @@ export function ErrorMessage({message, onRetry}){
     return(
         <div className="card error" role="alert">
             <p>Could not load menus: {message}</p>
-            <button className="btn" on onClick={onRetry}>Try Again</button>
+            <button className="btn" onClick={onRetry}>Try Again</button>
         </div>
     )
 }

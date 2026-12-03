@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
-import { authErrorMessage } from '../../authErrors.js'
+import { authErrorMessage } from '../authErrors.js'
 
 function LoginPage() {
   const { login, loginWithGoogle } = useAuth()

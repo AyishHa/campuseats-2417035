@@ -2,17 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import MenuList from './MenuList.jsx'
 
-const countdownStartedAt = Date.now()
-const countdownHours = [4, 6, 7]
-
-function getTimeLeft(hours, now) {
-    const seconds = Math.max(0, Math.ceil((countdownStartedAt + hours * 3600000 - now) / 1000))
+function getTimeLeft(endsAt, now) {
+    const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000))
     return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
         .map((value) => String(value).padStart(2, '0'))
         .join(':')
 }
 
-function DailySpecial({ vendors , vendor, onAdd }) {
+function DailySpecial({ vendors, vendor, onAdd }) {
     const [now, setNow] = useState(Date.now)
 
     useEffect(() => {
@@ -21,9 +18,14 @@ function DailySpecial({ vendors , vendor, onAdd }) {
     }, [])
 
     const offers = (vendor ? [vendor] : vendors).flatMap((vendor) => {
-        const specialId = vendor.dailySpecial?.itemId
-        const item = vendor.menu.find((item) => item.available && (!specialId || item.id === specialId))
-        return item ? [{ vendor, item: { ...item, originalPrice: item.price, price: Math.round(item.price * 80) / 100 } }] : []
+        const endsAt = vendor.specialEndsAt?.toMillis?.()
+        if (!(endsAt > now)) return []
+        const item = vendor.menu.find((item) => item.available && item.id === vendor.dailySpecial?.itemId)
+        return item ? [{
+            vendor,
+            endsAt,
+            item: { ...item, originalPrice: item.price, price: Math.round(item.price * 80) / 100 },
+        }] : []
     })
 
     return (
@@ -31,9 +33,8 @@ function DailySpecial({ vendors , vendor, onAdd }) {
             <h2 className="section-title">{vendor ? 'Daily special · 20% off' : "Today's specials"}</h2>
             {offers.length === 0 && <p className="muted">No specials available.</p>}
             <div className={vendor ? 'pinned-special' : 'special-grid'}>
-                {offers.map(({ vendor: shop, item }) => {
-                    const vendorIndex = Math.max(0, (vendors || [vendor]).findIndex((entry) => entry.id === shop.id))
-                    const timeLeft = getTimeLeft(countdownHours[vendorIndex % countdownHours.length], now)
+                {offers.map(({ vendor: shop, item, endsAt }) => {
+                    const timeLeft = getTimeLeft(endsAt, now)
                     const card = (
                         <article className="card menu-card">
                             <span className="special-tag">Daily special · 20% off</span>

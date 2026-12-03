@@ -123,7 +123,7 @@ a.card:hover { border-color: var(--green-light); }
 
 /* Week 7 additions */
 .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.btn-small { width: auto; padding: 0.4rem 0.8rem; }
+.btn-small { width: auto; padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-top: 1rem; align-items: start; }
 @media (max-width: 720px) { .dash-grid { grid-template-columns: 1fr; } }
 .photo { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem; }
@@ -194,3 +194,27 @@ background: #fff; cursor: pointer; }
 .pinned-special { margin-bottom: 1.5rem; }
 .pinned-special .menu-card { border: 2px solid var(--green); background: var(--green-light); }
 
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+
+.orders-page .section-title { margin-top: 1.25rem; margin-bottom: 0.4rem; }
+.orders-page .order-list { margin: 0.8rem 0 0; gap: 0.75rem; }
+.order-list .card .muted { margin: 0; line-height: 1.25; }
+.order-list .card .price { margin: 0.25rem 0 0.35rem; }
+.order-list .card .status-steps { margin-top: 0; }
+.order-list .card .status-steps li { padding: 0.08rem 0.6rem; line-height: 1.25; }
+
+.vendor-dashboard { max-width: 920px; margin-inline: auto; }
+.dashboard-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.dashboard-heading label, .dashboard-row label { color: var(--muted); }
+.vendor-dashboard .dash-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.vendor-dashboard .dashboard-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+.dashboard-row .muted { margin: 0; }
+.dashboard-row .tag { justify-self: start; }
+.dashboard-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.daily-special-editor { margin-top: 1rem; }
+.menu-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+@media (max-width: 720px) {
+  .vendor-dashboard .dash-grid { grid-template-columns: 1fr; }
+  .vendor-dashboard .dashboard-row { gap: .5rem; }
+}

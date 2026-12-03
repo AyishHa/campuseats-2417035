@@ -1,44 +1,52 @@
-import { useState, useEffect } from "react"
+import { useEffect, useState } from 'react'
+import { subscribeToVendors, subscribeToVendor, subscribeToMenu } from '../services/vendors.js'
 
-export function useVendors(){
-    const [vendors, setVendors] = useState([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)
-    const [reloadKey, setReloadKey] = useState(0)
+export function useVendors() {
+  const [vendors, setVendors] = useState(null)
+  const [menus, setMenus] = useState({})
+  const [error, setError] = useState(null)
+  const [reloadKey, setReloadKey] = useState(0)
 
-    useEffect(() => {
-       const controller = new AbortController()
-        setLoading(true)
-        setError(null)
+  useEffect(() => subscribeToVendors(setVendors, (err) => setError(err.message)), [reloadKey])
 
-    fetch('/api/vendors.json', { signal: controller.signal })
-      .then((res) => {
-        console.log("Fetch status:", res.status) //FIX STEPS
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json()
-      })
-      .then((data) => {
-        console.log("Fetched vendors:", data) //FIX STEPS
-        setVendors(data)
-      })
-      .catch((error) => {
-        if (error.name !== 'AbortError') {
-          setError(error.message)
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false)
-        }
-      })
+  useEffect(() => {
+    if (!vendors) return
 
-    return () => { controller.abort() }
-  }, [reloadKey])
+    const stopMenus = vendors.map(({ id }) => subscribeToMenu(
+      id,
+      (menu) => setMenus((current) => ({ ...current, [id]: menu })),
+      (err) => setError(err.message),
+    ))
+    return () => stopMenus.forEach((stop) => stop())
+  }, [vendors])
 
-  function reload(){
-    setLoading(true)
+  function reload() {
+    setVendors(null)
+    setMenus({})
     setError(null)
-    setReloadKey((k) => k+1)
+    setReloadKey((key) => key + 1)
   }
-  return{vendors, loading, error, reload}
+
+  return {
+    vendors: vendors?.map((vendor) => ({ ...vendor, menu: menus[vendor.id] ?? [] })) ?? [],
+    loading: !error && (vendors === null || vendors.some(({ id }) => !Object.hasOwn(menus, id))),
+    error,
+    reload,
+  }
+}
+
+export function useVendor(vendorId) {
+const [vendor, setVendor] = useState(undefined) // undefined = loading, null = not found
+const [menu, setMenu] = useState([])
+const [error, setError] = useState(null)
+
+useEffect(() => {
+  const stopVendor = subscribeToVendor(vendorId, setVendor, (err) => setError(err.message))
+  const stopMenu = subscribeToMenu(vendorId, setMenu, (err) => setError(err.message))
+  return () => {
+    stopVendor()
+    stopMenu()
+  }
+}, [vendorId])
+return { vendor, menu, loading: vendor === undefined && !error, error }
 }
