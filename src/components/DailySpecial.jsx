@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import MenuList from './MenuList.jsx'
-
-function getTimeLeft(endsAt, now) {
-    const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000))
-    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
-        .map((value) => String(value).padStart(2, '0'))
-        .join(':')
-}
+import { formatCountdown } from '../features.js'
 
 function DailySpecial({ vendors, vendor, onAdd }) {
     const [now, setNow] = useState(Date.now)
@@ -34,7 +28,7 @@ function DailySpecial({ vendors, vendor, onAdd }) {
             {offers.length === 0 && <p className="muted">No specials available.</p>}
             <div className={vendor ? 'pinned-special' : 'special-grid'}>
                 {offers.map(({ vendor: shop, item, endsAt }) => {
-                    const timeLeft = getTimeLeft(endsAt, now)
+                    const timeLeft = formatCountdown(endsAt, now)
                     const card = (
                         <article className="card menu-card">
                             <span className="special-tag">Daily special · 20% off</span>

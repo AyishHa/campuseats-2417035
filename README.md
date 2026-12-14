@@ -1,3 +1,7 @@
+## Campuseats - Section 02 - 2417035
+Project Console: https://console.firebase.google.com/project/campuseats-2417035/overview
+Hosting URL: https://campuseats-2417035.web.app
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -19,3 +23,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 1. 2410097
 2. 2415845
+
