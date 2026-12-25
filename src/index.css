@@ -218,3 +218,21 @@ background: #fff; cursor: pointer; }
   .vendor-dashboard .dash-grid { grid-template-columns: 1fr; }
   .vendor-dashboard .dashboard-row { gap: .5rem; }
 }
+
+/* Lab 9 B1: the header wraps on a 390 px phone screen */
+@media (max-width: 600px) {
+.header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+.nav { flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.95rem; }
+.container { padding: 1rem; }
+}
+
+.install-btn { font-weight: 700; text-decoration: underline; }
+
+/* Lab 10 B4: update prompt, bottom right */
+.reload-prompt {
+position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+background: #fff; border: 1px solid #c5cbd3; border-radius: var(--radius);
+padding: 0.75rem 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+max-width: calc(100vw - 2rem);
+}

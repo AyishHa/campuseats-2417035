@@ -24,7 +24,7 @@ function DailySpecial({ vendors, vendor, onAdd }) {
 
     return (
         <>
-            <h2 className="section-title">{vendor ? 'Daily special · 20% off' : "Today's specials"}</h2>
+            <h2 id="daily-special" className="section-title">{vendor ? 'Daily special · 20% off' : "Today's specials"}</h2>
             {offers.length === 0 && <p className="muted">No specials available.</p>}
             <div className={vendor ? 'pinned-special' : 'special-grid'}>
                 {offers.map(({ vendor: shop, item, endsAt }) => {

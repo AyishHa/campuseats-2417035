@@ -24,3 +24,13 @@ If you are developing a production application, we recommend using TypeScript wi
 1. 2410097
 2. 2415845
 
+## Offline behaviour
+
+| Request | Handled by | Strategy | Why |
+|---|---|---|---|
+| App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+| Page URLs (`/`, `/vendor/:id`) | `navigateFallback` | `index.html` | So React Router can still open routes when offline |
+| `/__/auth/` (Google sign-in) | Denylist | Network only | Sign-in needs Firebase online and should not be cached |
+| Menu photos (links) | `menu-images` | `CacheFirst` | Photos rarely change and caching saves mobile data |
+| Firestore and Auth | Not the worker | (Week 11) | Live data and login are handled by Firebase SDK, not the service worker |
+
