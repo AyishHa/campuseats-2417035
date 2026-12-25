@@ -65,3 +65,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: help putting the icons into public/icons, fixing manifest.webmanifest and firebase.json error, and adding shortcut for daily special
 - What I kept, changed or rejected, and why: kept the manifest icon and firebase.json fix, and the shortcut for today special. did not change sw.js yet
 - One thing the AI got wrong and how I fixed it: my orders shortcut didnt show when i long press on phone, turns out iphone safari dont support it so i check in chrome devtools instead
+
+## Week 10
+
+- Tool(s): Antigravity
+- What I asked for: help setting up vite-plugin-pwa in vite.config.js, adding runtimeCaching for menu images, filling the offline behaviour table in README, and troubleshooting why the update prompt did not show
+- What I kept, changed or rejected, and why: kept the VitePWA config, workbox caching rules, and the README table. i kept my own ReloadPrompt component and tested it myself with npm run preview
+- One thing the AI got wrong and how I fixed it: when the update prompt didnt show it suggested clearing site data and unregistering the worker, but the real problem was i forgot to save Footer.jsx before running npm run build again, once i saved and rebuilt it popped up
