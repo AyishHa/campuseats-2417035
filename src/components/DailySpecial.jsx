@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import MenuList from './MenuList.jsx'
 import { formatCountdown } from '../features.js'
 
-function DailySpecial({ vendors, vendor, onAdd }) {
+function DailySpecial({ vendors, vendor, onAdd, fromCache = false }) {
     const [now, setNow] = useState(Date.now)
 
     useEffect(() => {
@@ -32,7 +32,9 @@ function DailySpecial({ vendors, vendor, onAdd }) {
                     const card = (
                         <article className="card menu-card">
                             <span className="special-tag">Daily special · 20% off</span>
-                            <p className="special-countdown">Ends in {timeLeft}</p>
+                            <p className="special-countdown">
+                                Ends in {timeLeft}{fromCache ? ' · may have changed' : ''}
+                            </p>
                             <h3>{item.name}</h3>
                             <p className="muted">{vendor ? item.description : shop.name}</p>
                             <p className="price special-price">

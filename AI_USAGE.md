@@ -72,3 +72,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: help setting up vite-plugin-pwa in vite.config.js, adding runtimeCaching for menu images, filling the offline behaviour table in README, and troubleshooting why the update prompt did not show
 - What I kept, changed or rejected, and why: kept the VitePWA config, workbox caching rules, and the README table. i kept my own ReloadPrompt component and tested it myself with npm run preview
 - One thing the AI got wrong and how I fixed it: when the update prompt didnt show it suggested clearing site data and unregistering the worker, but the real problem was i forgot to save Footer.jsx before running npm run build again, once i saved and rebuilt it popped up
+
+## Week 11
+
+- Tool(s): Antigravity
+- What I asked for: help adding offline support to RegisterPage, orders.js, useMyOrders, CartPage, OrdersPage, MenuManager, and the daily special countdown showing may have changed when fromCache
+- What I kept, changed or rejected, and why: kept the offline banner, pending note, cache note, and offline test in OfflineBanner.test.jsx. left LoginPage as it was for now
+- One thing the AI got wrong and how I fixed it: the reload button on the update prompt stopped working because clientsClaim was missing in vite.config.js, so it added clientsClaim true and updated handleReload in ReloadPrompt.jsx

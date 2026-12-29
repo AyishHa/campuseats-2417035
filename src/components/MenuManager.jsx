@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 const EMPTY = { name: '', description: '', price: '', category: '' }
 
@@ -23,7 +24,9 @@ async function readMenuPhoto(file) {
 export default function MenuManager({ vendorId, menu, preview = false }) {
     const [values, setValues] = useState(EMPTY)
     const [error, setError] = useState('')
+    const [note, setNote] = useState('')
     const [saving, setSaving] = useState(false)
+    const online = useOnlineStatus()
 
     function handleChange(event) {
         const { name, value } = event.target
@@ -47,6 +50,21 @@ export default function MenuManager({ vendorId, menu, preview = false }) {
         const price = Number(values.price)
         if (!name || !Number.isFinite(price) || price <= 0) {
             setError('Name and a price above 0 are required.')
+            return
+        }
+
+        setError('')
+        setNote('')
+        if (!online) {
+            try {
+                const photoUrl = await readMenuPhoto(file)
+                addMenuItem(vendorId, { ...values, name, price, photoUrl }).catch((err) => console.error('Not sent:', err))
+                setValues(EMPTY)
+                form.reset()
+                setNote('Saved on this device. It will sync when you are back online.')
+            } catch (err) {
+                setError(err.message)
+            }
             return
         }
 
@@ -100,6 +118,7 @@ export default function MenuManager({ vendorId, menu, preview = false }) {
                     <input id="menu-category" name="category" disabled={preview} value={values.category} onChange={handleChange} />
                     <label htmlFor="menu-photo">Photo (optional, under 2 MB)</label>
                     <input id="menu-photo" name="photo" disabled={preview} type="file" accept="image/*" />
+                    {note && <p className="pending-note" role="status">{note}</p>}
                     <button type="submit" className="btn" disabled={preview || saving}>Add item</button>
                 </form>
             </div>

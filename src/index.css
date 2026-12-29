@@ -236,3 +236,10 @@ background: #fff; border: 1px solid #c5cbd3; border-radius: var(--radius);
 padding: 0.75rem 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 max-width: calc(100vw - 2rem);
 }
+
+/* index.css: add at the end */
+.offline-banner { margin: 0; padding: 0.6rem 1.5rem; background: #fff7e0;
+color: #5c4300; border-bottom: 1px solid #e0a800; font-size: 0.9rem; }
+.pending-note { margin: 0.4rem 0 0; padding: 0.3rem 0.6rem; border-radius: 8px;
+  background: #fff7e0; color: #5c4300; font-size: 0.85rem; font-weight: 600; }
+.cache-note { margin: 0.25rem 0 0.75rem; color: #5c4300; font-size: 0.85rem; }

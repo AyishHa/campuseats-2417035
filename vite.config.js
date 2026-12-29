@@ -8,7 +8,6 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'icons/*.png'],
       manifest: {
         name: 'CampusEats: Mahallah Food Pre-order',
         short_name: 'CampusEats',
@@ -50,6 +49,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        clientsClaim: true,
         // Precache every built file, including the lazy pages (Dashboard, Admin).
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         navigateFallback: '/index.html',

@@ -6,7 +6,7 @@ const list = (s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))
 // Every subscribe function returns an unsubscribe function for useEffect cleanup.
 export function subscribeToVendors(onData, onError) {
     const q = query(collection(db, 'vendors'), where('approved', '==', true))
-    return onSnapshot(q, (s) => onData(list(s)), onError)
+    return onSnapshot(q, { includeMetadataChanges: true }, (s) => onData(list(s), s.metadata.fromCache), onError)
 }
 
 export function subscribeToMyVendor(uid, onData, onError) {
@@ -59,7 +59,8 @@ export const deleteMenuItem = (vendorId, itemId) => deleteDoc(doc(db, 'vendors',
 export function subscribeToVendor(vendorId, onData, onError) {
     return onSnapshot(
     doc(db, 'vendors', vendorId),
-    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    { includeMetadataChanges: true },
+    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null, snap.metadata.fromCache),
     onError,
     )
 }

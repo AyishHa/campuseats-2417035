@@ -10,6 +10,11 @@ function close() {
 setOfflineReady(false)
 setNeedRefresh(false)
 }
+async function handleReload() {
+setNeedRefresh(false)
+await updateServiceWorker(true)
+window.location.reload()
+}
 if (!offlineReady && !needRefresh) return null
 // TODO 4: if neither offlineReady nor needRefresh is true, show nothing
 return (
@@ -17,7 +22,7 @@ return (
 {needRefresh ? (
 <>
 <span>A new version is available.</span>
-<button type="button" className="btn" onClick={() => updateServiceWorker(true)}>
+<button type="button" className="btn" onClick={handleReload}>
 Reload
 </button>
 </>

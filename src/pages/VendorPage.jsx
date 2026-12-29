@@ -11,7 +11,7 @@ function VendorPage() {
 }
 
 function VendorMenu({ id }) {
-    const { vendor, menu, loading, error } = useVendor(id)
+    const { vendor, menu, loading, error, fromCache } = useVendor(id)
     const { addToCart } = useCart()
 
     // Keep item object references stable across cart updates so memo(MenuItemCard) skips re-rendering unchanged items.
@@ -35,7 +35,7 @@ function VendorMenu({ id }) {
             <p><Link to="/">← All vendors</Link></p>
             <h2 className="section-title">{vendorWithItems.name}</h2>
             <p className="muted">{vendorWithItems.location} · {vendorWithItems.openHours}</p>
-            <DailySpecial vendor={vendorWithItems} onAdd={addToCart} />
+            <DailySpecial vendor={vendorWithItems} onAdd={addToCart} fromCache={fromCache} />
         </section>
     )
 }
